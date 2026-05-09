@@ -1,0 +1,127 @@
+---
+title: "How SuperFlow calculates, records, and displays your yield"
+description: "Understand how yield forms in SuperFlow Protocol — from real market trading through SUPER AGENT, and how each factor shapes your results."
+---
+
+Your yield in SuperFlow does not come from a fixed payout schedule or a platform distribution. It comes from real trades executed in live markets. The Yield System is the component that records every trade result, calculates what it means for your account, surfaces that data to you, and connects it to a verifiable record you can trace. Understanding how yield forms — and what can affect it — helps you know exactly what you're participating in.
+
+## Where yield comes from
+
+SUPER AGENT identifies trading opportunities, routes them through Smart Routing to find the best execution path, and the Execution Layer places real orders in live markets. The result of that market activity — a gain or a loss — flows into the Yield System, which records it and updates your account.
+
+```text
+SUPER AGENT
+  ↓
+Smart Routing
+  ↓
+Execution Layer
+  ↓
+Real market execution
+  ↓
+Yield result
+  ↓
+Verification System
+```
+
+No yield is created outside of this chain. The platform does not generate returns separately from trading activity.
+
+<Warning>
+Yield can be negative. Real market trading produces losses as well as gains. The Yield System records both outcomes accurately — it is not a fixed-income or capital-protected system.
+</Warning>
+
+## What the Yield System does
+
+<CardGroup cols={2}>
+  <Card title="Records trade results" icon="chart-line">
+    Every trade outcome — profit, loss, partial fill, or execution failure — is captured with full context so your history is complete.
+  </Card>
+  <Card title="Calculates your yield" icon="activity">
+    Based on your capital, the time it was active, your account permissions, and the quality of market execution, the system computes your net result for each cycle.
+  </Card>
+  <Card title="Shows your account performance" icon="wallet">
+    Yield data appears in your account view as current balance, period returns, yield rate, and historical records.
+  </Card>
+  <Card title="Connects to verification" icon="shield-check">
+    Each yield result is passed to the Verification System, which generates a trade receipt you can query and review.
+  </Card>
+</CardGroup>
+
+## The yield formula
+
+Yield in SuperFlow is not determined by a single number. It is the combined result of several variables:
+
+```text
+Yield = Capital × Time × Permission × Market Capability × Risk Control
+```
+
+| Factor | What it means |
+| --- | --- |
+| Capital | The size of funds available and deployed in trading |
+| Time | How long your capital is actively participating in the system |
+| Permission | Your account tier and the depth of system access it unlocks |
+| Market Capability | How effectively SUPER AGENT identifies and acts on market opportunities |
+| Risk Control | How well the system limits losses, drawdown, and failed executions |
+
+This is not a promise of returns at any particular rate. It is the framework that describes how trading results are formed. Each factor varies with market conditions, system performance, and your account configuration.
+
+## How yield is calculated — step by step
+
+<Steps>
+  <Step title="Trade result enters the system">
+    After the Execution Layer completes an order, the fill result, price data, and profit-or-loss figure are passed into the Yield System.
+  </Step>
+  <Step title="System reads your account state">
+    The Yield System checks your capital size, participation period, account status, and permission level at the time of the trade.
+  </Step>
+  <Step title="Yield is calculated">
+    Based on the trade result and your account state, the system computes the net yield for that cycle or position.
+  </Step>
+  <Step title="Your account is updated">
+    The calculated result syncs to your account balance, earnings history, and performance statistics.
+  </Step>
+  <Step title="Verification record is generated">
+    The yield result is passed to the Verification System, which creates a trade receipt linking the result to its underlying order data.
+  </Step>
+</Steps>
+
+## What a yield record contains
+
+The Yield System stores more than a single profit figure. Each record includes the full context of the trade that produced it.
+
+| Field | Description |
+| --- | --- |
+| Account | Your account identifier |
+| Asset | The asset traded, such as BTC, ETH, USDT, USDC, or SUPER |
+| Capital | The capital size deployed for this position |
+| Cycle | The time period the position was active |
+| Entry Price | The price at which the position was opened |
+| Exit Price | The price at which the position was closed |
+| PnL | The profit or loss result |
+| Yield Rate | The percentage return for this position |
+| Platform | The exchange or execution venue used |
+| Order ID | The platform-assigned order identifier |
+| Trade ID | The platform-assigned fill identifier |
+| Verify Link | A link to query or review the execution record |
+
+## Relationship to SUPER AGENT and Verification System
+
+SUPER AGENT drives the decisions that lead to trades. The Yield System records what those trades produced. The Verification System then takes that record and makes it queryable and traceable.
+
+```text
+SUPER AGENT       — identifies and schedules trading activity
+Execution Layer   — executes real orders in live markets
+Yield System      — records and calculates trade results
+Verification System — verifies and makes results traceable
+```
+
+<Note>
+Yield displayed in your account is always derived from completed trade results. It is not projected, estimated, or distributed independently of market activity.
+</Note>
+
+## Risk disclosure
+
+The Yield System records real trading outcomes, which include the full range of market risk. Yield can decrease or become negative due to market volatility, slippage, insufficient liquidity, execution failures, strategy underperformance, or extreme market conditions.
+
+SuperFlow represents yield as:
+
+> A recorded trading result formed by real market activity, system execution capability, and risk control mechanisms — not a guaranteed or risk-free return.

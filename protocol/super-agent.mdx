@@ -1,0 +1,104 @@
+---
+title: "SUPER AGENT: how the AI trading execution engine works"
+description: "Learn how SUPER AGENT combines a decision engine, execution scheduler, and risk control system to manage trades on your behalf across live markets."
+---
+
+SUPER AGENT is the core of SuperFlow Protocol. It's the component that reads the market, reads your account, weighs the risk, and decides whether — and how — to trade. It's not a simple bot following a fixed script, and it's not a signal tool that tells you what to do. SUPER AGENT is an AI system that handles the full chain of trading decision-making on your behalf, from market analysis through to execution handoff.
+
+## What SUPER AGENT is
+
+SUPER AGENT is composed of three systems working together:
+
+<CardGroup cols={3}>
+  <Card title="Decision Engine" icon="brain">
+    Analyzes market conditions, your account state, capital availability, route quality, and risk exposure to determine whether a trade should be made and what form it should take.
+  </Card>
+  <Card title="Execution Scheduler" icon="workflow">
+    Converts a trade decision into an executable task and coordinates with Smart Routing and the Execution Layer to carry it out in the right order and at the right time.
+  </Card>
+  <Card title="Risk Control System" icon="shield">
+    Monitors position size, drawdown, market volatility, execution anomalies, and platform health. Actively blocks or pauses execution when conditions fall outside acceptable parameters.
+  </Card>
+</CardGroup>
+
+## What SUPER AGENT reads before every decision
+
+SUPER AGENT doesn't make decisions based on a single data point. Before generating any trade intention, it evaluates six live data streams simultaneously.
+
+| Input | What it tracks | Plain-language meaning |
+| --- | --- | --- |
+| Market State | Price, trend, volatility, volume, and liquidity | Is the market in a condition where trading makes sense right now? |
+| Account State | Balance, open positions, margin, risk exposure, and permission level | What is your account actually capable of doing at this moment? |
+| Capital State | Available funds, allocated capital, schedulable amount, and capital efficiency | How much can the system responsibly deploy for this trade? |
+| Route State | Cost, speed, depth, and failure rate across available execution paths | Which path is actually best — not just available, but best? |
+| Risk State | Drawdown history, consecutive losses, extreme market conditions, and execution anomalies | Are there signals that suggest pausing or reducing activity? |
+| System State | Platform connectivity, API health, order feedback, and execution environment status | Is the infrastructure reliable enough to execute right now? |
+
+All six inputs feed the Decision Engine at the same time. A decision to trade requires acceptable readings across all of them — not just a favorable market signal.
+
+## How SUPER AGENT works
+
+<Steps>
+  <Step title="Read the market state">
+    SUPER AGENT begins by assessing current market conditions — trend direction, price volatility, liquidity depth, trading volume, and whether any anomalies are present that would disqualify execution.
+  </Step>
+  <Step title="Read your account and capital state">
+    The system reads your current balance, open positions, margin levels, available capital, and your permission tier. This determines how much room exists to act and at what scale.
+  </Step>
+  <Step title="Generate a trade intention">
+    If all six input streams support it, SUPER AGENT's Decision Engine generates a trade intention — a structured representation of what should be traded, in which direction, and at what size.
+  </Step>
+  <Step title="Hand off to Smart Routing">
+    The trade intention doesn't go directly to market. It passes to Smart Routing, which evaluates every available execution path and selects the most favorable one based on cost, depth, speed, and risk.
+  </Step>
+  <Step title="Monitor execution">
+    Once the Execution Layer submits the real order, SUPER AGENT receives status updates in real time. Execution outcomes feed back into its account and risk state, informing all subsequent decisions.
+  </Step>
+  <Step title="Record and verify">
+    The completed trade flows into the Yield System for return calculation and into the Verification System for receipt generation. SUPER AGENT's decisions produce traceable, verifiable outputs.
+  </Step>
+</Steps>
+
+## Risk control principles
+
+SUPER AGENT's job is not only to find opportunities — it's equally important for the system to recognize when it should not trade. These four risk control principles govern that behavior.
+
+<CardGroup cols={2}>
+  <Card title="Position control" icon="pie-chart">
+    SUPER AGENT sizes every trade relative to your current account state and risk exposure. It does not take outsized positions relative to what your account can responsibly support.
+  </Card>
+  <Card title="Loss control" icon="shield-alert">
+    When consecutive losses, sustained drawdown, or extreme market volatility appear in the Risk State, SUPER AGENT reduces activity or halts execution until conditions normalize.
+  </Card>
+  <Card title="Execution protection" icon="lock">
+    If platform connectivity, API health, or order feedback is degraded, SUPER AGENT blocks execution rather than submitting orders into an unreliable environment.
+  </Card>
+  <Card title="Status monitoring" icon="activity">
+    SUPER AGENT continuously monitors account state, capital state, open positions, market conditions, and system health — not just at decision time, but throughout the lifecycle of every trade.
+  </Card>
+</CardGroup>
+
+## SUPER AGENT's relationship to Smart Routing and the Execution Layer
+
+These three components work in sequence, not in parallel. Each one has a distinct role.
+
+| Component | Decides | Does not decide |
+| --- | --- | --- |
+| SUPER AGENT | Whether to trade, what to trade, and in which direction | Which platform to use or how to route the order |
+| Smart Routing | Which path to use and at what cost structure | Whether the trade should happen at all |
+| Execution Layer | How to submit and track the real order | The original trade direction or routing choice |
+
+SUPER AGENT is upstream. Its decisions constrain and inform everything that follows.
+
+## What SUPER AGENT is not
+
+Understanding what SUPER AGENT doesn't do is as important as understanding what it does.
+
+- It is not a fixed-yield system. Returns come from real market activity, not from a distribution model.
+- It is not a signal tool. It doesn't tell you what to do — it acts within a system on your behalf.
+- It is not a simple rule-based bot following a single strategy. It evaluates multiple live data streams simultaneously.
+- It is not a guarantee. Decisions are AI-generated and operate in live, unpredictable markets.
+
+<Warning>
+  SUPER AGENT is an AI trading execution system operating in live markets. It does not guarantee profits, protect against losses, or promise any specific return. Market volatility, execution failures, strategy limitations, and platform anomalies can all affect outcomes. Participating in SuperFlow means accepting real trading risk.
+</Warning>

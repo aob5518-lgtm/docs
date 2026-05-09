@@ -1,0 +1,166 @@
+---
+title: "Trade verification: proof of execution and audit records"
+description: "See how SuperFlow's Verification System creates traceable trade receipts — what they contain, how to access them, and why they matter for trust."
+---
+
+When a trade completes in SuperFlow, the result is more than a number that appears in your account. The Verification System generates a structured trade receipt — a record you can open, read, and in many cases query against an external source to confirm it reflects a real execution. This is how SuperFlow separates yield that is displayed from yield that can be verified. Every record includes the trade details that produced the result: the asset, direction, entry and exit prices, order identifiers, the platform where execution happened, and a link to check that record directly.
+
+## What the Verification System is
+
+The Verification System is the component of SuperFlow Protocol that takes execution results and yield calculations and turns them into queryable, transparent records.
+
+**Verification System = Trade records + Yield receipts + Query access + Traceability**
+
+Its purpose is to give your yield results a traceable foundation. Instead of asking you to trust a number, SuperFlow gives you the context to understand where that number came from and how to check it.
+
+<CardGroup cols={2}>
+  <Card title="Confirms real execution" icon="shield-check">
+    Order IDs, fill IDs, timestamps, prices, and query links connect your yield record to real orders placed on real platforms.
+  </Card>
+  <Card title="Explains yield origin" icon="chart-line">
+    Each record shows which trade produced the yield, which market it was in, which execution path was used, and what the result was.
+  </Card>
+  <Card title="Supports third-party access" icon="workflow">
+    Partners, agents, and connected systems can read structured voucher data through the public voucher API, making verification accessible beyond the SuperFlow interface.
+  </Card>
+  <Card title="Reduces the cost of trust" icon="lock">
+    Structured, traceable records shift the basis for confidence from platform claims to verifiable data — you can check rather than assume.
+  </Card>
+</CardGroup>
+
+## What a verification record contains
+
+A verification record is not just a profit figure. It captures the complete context of a trade from execution through result.
+
+| Field | Description |
+| --- | --- |
+| Voucher ID | The internal record identifier assigned by SuperFlow |
+| Account | Your account identifier |
+| Asset | The asset traded, such as BTC, ETH, USDT, USDC, or SUPER |
+| Side | Trade direction: Long, Short, Buy, or Sell |
+| Entry Price | The price at which the position was opened |
+| Exit Price | The price at which the position was closed |
+| Size | The fill quantity |
+| PnL | The profit or loss result |
+| Yield Rate | The percentage return for this trade |
+| Platform | The exchange or execution venue where the order was placed |
+| Order ID | The platform-assigned order number |
+| Trade ID | The platform-assigned fill number |
+| Tx Hash | On-chain transaction hash, where applicable |
+| Verify Link | A direct link to query or view the execution record |
+| Close Reason | Why the position was closed — take-profit, stop-loss, risk trigger, or other |
+| Created At | When the trade occurred |
+| Verified At | When the verification record was generated or synced |
+
+## How a verification record is created
+
+<Steps>
+  <Step title="Execution Layer completes the trade">
+    The Execution Layer submits the real order, receives fill confirmation, and syncs the result — including order ID, fill ID, price, and quantity.
+  </Step>
+  <Step title="Yield System calculates the result">
+    Based on the trade outcome, your capital size, and your account state, the Yield System computes the net profit or loss and yield rate.
+  </Step>
+  <Step title="Verification System assembles the record">
+    The Verification System pulls order data, fill data, price data, PnL, yield rate, platform identifiers, close reason, and query link into a single structured record.
+  </Step>
+  <Step title="You can view your record">
+    Your verification records are accessible from your trade history, yield records, or the verification query interface within SuperFlow.
+  </Step>
+  <Step title="Partners can read the data">
+    Authorized third parties — partner platforms, agent systems, or customer dashboards — can access structured voucher data through the public voucher API.
+  </Step>
+</Steps>
+
+## How verification works across platforms
+
+Different execution venues support different types of verification. The Verification System adapts based on where the trade was executed.
+
+| Platform type | How to verify |
+| --- | --- |
+| On-chain execution | Via transaction hash and a block explorer or on-chain query link |
+| Hyperliquid and similar platforms | Via the public explorer, address history, or order/fill identifiers |
+| Extended venue integrations | Via platform order ID, fill ID, and order history |
+| Centralized exchanges (CEX) | Via platform order ID, fill ID, account history, and authorized records |
+| SuperFlow internal records | Via the SuperFlow verification page, public API, or partner interface |
+
+## What you see in a verification record
+
+When you open a verification record, you see the complete picture of a trade — not just the outcome.
+
+<CardGroup cols={2}>
+  <Card title="Trade information" icon="activity">
+    Asset, direction, size, entry price, exit price, and the time the trade occurred.
+  </Card>
+  <Card title="Yield information" icon="chart-line">
+    Net PnL, yield rate, cycle duration, and the reason the position was closed.
+  </Card>
+  <Card title="Verification information" icon="shield-check">
+    Platform order ID, fill ID, on-chain hash where available, and a direct query link to the execution record.
+  </Card>
+  <Card title="Risk information" icon="shield">
+    Whether the position closed due to take-profit, stop-loss, a risk control trigger, an execution anomaly, or a system protection event.
+  </Card>
+</CardGroup>
+
+## Relationship to the Yield System
+
+The Yield System calculates what you earned or lost. The Verification System confirms where that result came from.
+
+```text
+Execution Layer      — places and fills real orders
+Yield System         — calculates the result for your account
+Verification System  — records and makes that result traceable
+```
+
+When you see a yield figure in your account, there is a verification record behind it. That record connects your result to the trade that produced it, so the yield is not just a displayed number — it has a source you can examine.
+
+<Note>
+Verification records are generated from execution results. They reflect what actually happened in the market, including losses. A verification record confirming a negative PnL is the system working correctly — it is recording an accurate result.
+</Note>
+
+## Public voucher API
+
+The Verification System exposes a public voucher API that lets authorized partners and integrated platforms read SuperFlow's trade receipt data directly.
+
+```text
+/api/public/profit-vouchers
+```
+
+A typical record returned by this endpoint includes:
+
+```json
+{
+  "voucherId": "SFV-2026-000001",
+  "asset": "BTC",
+  "side": "Long",
+  "entryPrice": 65000,
+  "exitPrice": 65800,
+  "pnl": 120.5,
+  "yieldRate": "1.84%",
+  "platform": "Hyperliquid",
+  "orderId": "398612432488",
+  "tradeId": "HL-TRADE-001",
+  "verifyLink": "https://superflow.me/verify/SFV-2026-000001",
+  "createdAt": "2026-05-06T00:00:00Z"
+}
+```
+
+## Why verification matters
+
+Trust in a trading system should not rest on claims alone. The Verification System is designed to shift the basis for confidence from what the platform says to what the records show.
+
+A verifiable record answers the questions that matter most:
+
+- Which trade produced this yield?
+- When did it execute?
+- At what prices?
+- On which platform?
+- What was the actual PnL?
+- Can I check the order externally?
+
+Verification does not eliminate market risk — it eliminates opacity. You can review what happened and confirm that the system's records are consistent with execution reality.
+
+<Warning>
+Verification records confirm that trades occurred and what their results were. They do not represent a guarantee of future returns, and a history of positive records does not mean future trades will also be profitable. Real market trading carries ongoing risk of loss.
+</Warning>

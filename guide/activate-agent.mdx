@@ -1,0 +1,134 @@
+---
+title: "How to activate SUPER AGENT for AI trade execution"
+description: "Learn how to activate SUPER AGENT, what it does once running, and how it uses your account, capital, and risk state to execute trades."
+---
+
+Activating SUPER AGENT is how you move from holding funds in SuperFlow to participating in its AI-driven trading system. SUPER AGENT is not a simple trading bot. It is a decision engine, execution scheduler, and risk controller that reads your account state, capital position, and live market conditions to determine when and how to act. Once activated, your account enters a coordinated system flow — from trade intent through smart routing, execution, yield recording, and receipt generation.
+
+## Before you activate
+
+Make sure you've completed these steps first:
+
+| Requirement | Details |
+| --- | --- |
+| SuperFlow account | You need an active, verified account |
+| Funded balance | You must have deposited at least one supported asset (BTC, ETH, USDT, USDC, or SUPER) |
+| Security setup | Complete your password, email verification, and 2FA setup |
+| Permissions check | Your account must meet the system's eligibility criteria for AGENT activation |
+| Risk acknowledgment | You must read and confirm the risk disclosures before proceeding |
+
+<Steps>
+  <Step title="Go to your dashboard or AGENT page">
+    Log in to SuperFlow and navigate to your **Dashboard** or the **AGENT** section of the platform. This is where your SUPER AGENT controls are located.
+  </Step>
+
+  <Step title="Review your account status">
+    Before activating, the system shows you a summary of your current state: available capital, permission level, participation cycle, and any active risk flags. Review this information before proceeding.
+  </Step>
+
+  <Step title="Click to activate SUPER AGENT">
+    Select the **Activate**, **Enable**, or equivalent button associated with SUPER AGENT. This initiates the activation request.
+  </Step>
+
+  <Step title="Confirm the participation rules">
+    You'll be shown the system rules governing this activation — including how the trading cycle works, the source of yields, applicable risk controls, and any participation limits. Read these carefully and confirm your agreement.
+  </Step>
+
+  <Step title="System checks your conditions">
+    SuperFlow automatically verifies that your account balance, permission state, capital availability, and risk status all meet the requirements for activation. This check runs in the background.
+  </Step>
+
+  <Step title="Activation confirmed">
+    If all conditions are met, SUPER AGENT becomes active on your account. You'll see the AGENT status update, and the system begins monitoring your account and market conditions.
+  </Step>
+</Steps>
+
+## What SUPER AGENT does once active
+
+After activation, SUPER AGENT continuously reads several inputs to decide whether conditions are right to act:
+
+<CardGroup cols={2}>
+  <Card title="Market state" icon="chart-line">
+    SUPER AGENT monitors live market data to identify trading opportunities that fit within the system's strategy parameters.
+  </Card>
+
+  <Card title="Account state" icon="user-cog">
+    The system reads your account balance, participation history, permission level, and current cycle status to understand your position.
+  </Card>
+
+  <Card title="Capital state" icon="wallet">
+    SUPER AGENT checks your available, active, and frozen capital to determine what resources are schedulable at any given moment.
+  </Card>
+
+  <Card title="Risk state" icon="shield">
+    The risk control layer runs alongside SUPER AGENT, continuously checking for drawdown limits, volatility thresholds, and execution anomalies that would pause or modify activity.
+  </Card>
+</CardGroup>
+
+## How a trade flows through the system
+
+When SUPER AGENT identifies an opportunity and conditions are met, the trade intent moves through a structured execution chain — not a single action:
+
+```
+Account State
+  ↓
+Capital State
+  ↓
+SUPER AGENT (decision)
+  ↓
+Risk Control (approval)
+  ↓
+Smart Routing (path selection)
+  ↓
+Execution Layer (order submission)
+  ↓
+Yield System (result recording)
+  ↓
+Verification System (receipt generation)
+```
+
+This means every trade that completes generates a traceable record — not just a number on your yield dashboard.
+
+## AGENT status reference
+
+After activation, your SUPER AGENT can be in one of the following states:
+
+| Status | Meaning |
+| --- | --- |
+| Inactive | SUPER AGENT has not been activated on this account |
+| Activating | The system is processing your activation request |
+| Active | SUPER AGENT is running and monitoring conditions |
+| Monitoring | The agent is watching market and account conditions but no trade is in progress |
+| Executing | A trade is currently being processed |
+| Paused | Activity is paused — either by your action, a risk control rule, or system conditions |
+| Protected | The agent has entered a protective mode due to unusual market or execution conditions |
+| Stopped | SUPER AGENT has been deactivated or your participation cycle has ended |
+
+## SUPER Token and permission levels
+
+Holding SUPER tokens can expand what SUPER AGENT is able to do on your account. Depending on the system's current configuration, SUPER tokens may influence:
+
+- Your permission tier and participation depth
+- Which AGENT capabilities are available to your account
+- Yield weighting within a given cycle
+- Access to node-level or ecosystem-level participation
+
+<Info>
+  SUPER Token permissions work differently from simply having a funded balance. Check the platform's current permission documentation to understand how token-based tiers are structured.
+</Info>
+
+<Warning>
+  Activating SUPER AGENT does not guarantee profit. SUPER AGENT is a decision and execution system operating on real financial markets. Every trade involves market risk, execution risk, slippage, and the potential loss of your principal. Do not participate with funds you cannot afford to lose.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="View your yield" icon="chart-line" href="/guide/view-yield">
+    Track returns, cycle status, and participation history from the yield dashboard.
+  </Card>
+
+  <Card title="Verify trade records" icon="shield-check" href="/guide/verify-records">
+    Access trade receipts and verify the origin and outcome of executed trades.
+  </Card>
+</CardGroup>

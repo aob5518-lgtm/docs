@@ -1,0 +1,109 @@
+{
+  "projectType": "saas",
+  "projectName": "SuperFlow Protocol",
+  "projectDescription": "An AI-driven trading operating system that integrates account management, capital allocation, smart routing, and automated execution into a unified on-chain trading infrastructure.",
+  "theme": "luma",
+  "primaryColor": "#54545c",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "overview/introduction",
+              "overview/why-superflow",
+              "overview/system-philosophy"
+            ]
+          },
+          {
+            "group": "User Guide",
+            "pages": [
+              "guide/create-account",
+              "guide/deposit",
+              "guide/activate-agent",
+              "guide/view-yield",
+              "guide/verify-records"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Protocol",
+        "groups": [
+          {
+            "group": "Architecture",
+            "pages": [
+              "protocol/architecture",
+              "protocol/super-agent",
+              "protocol/smart-routing",
+              "protocol/execution-layer"
+            ]
+          },
+          {
+            "group": "Yield & Security",
+            "pages": [
+              "protocol/yield-system",
+              "protocol/risk-control",
+              "protocol/verification-system"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "SUPER Token",
+        "groups": [
+          {
+            "group": "Token Economics",
+            "pages": [
+              "token/super-token",
+              "token/utility",
+              "token/buyback-burn",
+              "token/flywheel"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "groups": [
+          {
+            "group": "Support",
+            "pages": [
+              "resources/faq",
+              "resources/brand-assets"
+            ]
+          },
+          {
+            "group": "Legal",
+            "pages": [
+              "legal/disclaimer",
+              "legal/risk-disclosure"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "SUPER AGENT — AI-powered trading execution engine with decision, scheduling, and risk control",
+    "Smart Routing — multi-platform path optimization for cost, speed, and depth",
+    "Execution Layer — high-performance real order execution with state sync",
+    "Yield System — transparent yield recording, calculation, and display",
+    "Verification System — on-chain trade receipts and verifiable proof of results",
+    "SUPER Token — system governance, permission access, and value flywheel"
+  ],
+  "publicApiSurface": [
+    "Account System — user identity, asset state, and permission management",
+    "Capital System — fund allocation and schedulable resource management",
+    "SUPER AGENT — AI decision engine + execution scheduler + risk control",
+    "Smart Routing — multi-path execution optimization",
+    "Execution Layer — real market order execution and result feedback",
+    "Yield System — yield recording, calculation, and verification",
+    "Verification System — trade verification records and proof generation",
+    "SUPER Token — system control rights, behavior incentives, and value stabilizer"
+  ]
+}

@@ -1,0 +1,144 @@
+---
+title: "Execution Layer: how SuperFlow fulfills real market orders"
+description: "Learn how the Execution Layer converts SUPER AGENT's trade intentions into real orders, tracks their status, and feeds verified results back into the system."
+---
+
+Everything upstream of the Execution Layer — SUPER AGENT's analysis, Smart Routing's path selection — exists to prepare a trade. The Execution Layer is where that preparation meets the real market. It takes the execution plan produced by Smart Routing and converts it into an actual order, monitors that order in real time, and reports the outcome back to every system that needs it. Without the Execution Layer, decisions remain decisions — nothing reaches the market.
+
+## What the Execution Layer does
+
+Execution Layer = Order execution + State synchronization + Result feedback + Exception handling
+
+The Execution Layer's role is not simply to submit orders. It keeps the entire system informed of what happened during execution, updates your account state to reflect the real result, and routes that result to the Yield System and Verification System so it becomes part of your permanent record.
+
+<CardGroup cols={2}>
+  <Card title="Order execution" icon="zap">
+    Converts the trade intention and execution path received from Smart Routing into a real market order submitted to the appropriate platform or execution environment.
+  </Card>
+  <Card title="State synchronization" icon="activity">
+    Continuously monitors order status — submitted, filling, filled, partially filled, failed — and syncs all changes back to your account positions, balance, and margin in real time.
+  </Card>
+  <Card title="Result feedback" icon="workflow">
+    Routes execution outcomes to SUPER AGENT (for updated decision context), the Yield System (for return calculation), the Verification System (for receipt generation), and your account interface.
+  </Card>
+  <Card title="Exception protection" icon="shield">
+    When orders fail, platforms behave unexpectedly, or risk conditions are triggered during execution, the Execution Layer applies protection logic rather than leaving the system in an undefined state.
+  </Card>
+</CardGroup>
+
+## Why execution quality matters
+
+A good decision, poorly executed, produces a worse result than the decision deserved. Even when SUPER AGENT's direction is correct, execution failures, unsynced state, or missing feedback can distort the final outcome.
+
+The Execution Layer exists to close that gap — to ensure that what SUPER AGENT decided and what Smart Routing selected actually happens in the market, and that every detail of what happened is captured and fed back into the system accurately.
+
+## How execution works
+
+<Steps>
+  <Step title="Receive the execution task">
+    The Execution Layer receives a structured execution task from Smart Routing. This task includes the trade direction, quantity, selected execution path, platform target, and any risk constraints passed down from SUPER AGENT.
+  </Step>
+  <Step title="Verify execution conditions">
+    Before submitting any order, the Execution Layer runs a final set of checks: available balance, margin sufficiency, minimum order size compliance, platform connectivity, API health, and active risk flags. If any check fails, the order is blocked.
+  </Step>
+  <Step title="Submit the real order">
+    If all conditions are met, the Execution Layer converts the execution task into a real market order and submits it to the selected platform. From this point, the order exists in a live market environment.
+  </Step>
+  <Step title="Sync order status">
+    The Execution Layer monitors the submitted order continuously. It tracks whether the order was accepted, how much filled, at what price, whether it filled partially or fully, and — if it failed — the reason why.
+  </Step>
+  <Step title="Update your account state">
+    Execution results immediately update your positions, available balance, margin, realized profit and loss, and risk exposure. Your account state reflects real outcomes, not estimated ones.
+  </Step>
+  <Step title="Feed results back into the system">
+    The completed execution flows into the Yield System for return calculation and into the Verification System for receipt generation. Simultaneously, SUPER AGENT receives updated account and risk state to inform its next decision cycle.
+  </Step>
+</Steps>
+
+## Pre-execution checks
+
+The Execution Layer runs these checks before submitting any order to the market.
+
+| Check | What it verifies |
+| --- | --- |
+| Balance check | Whether your available balance is sufficient to cover the trade at the intended size |
+| Margin check | Whether margin requirements are met for leveraged positions |
+| Order size check | Whether the order quantity meets the platform's minimum order size requirement |
+| Risk check | Whether any active risk flags from SUPER AGENT or Smart Routing block this execution |
+| Platform check | Whether the target platform is online, the API is responding, and the execution environment is stable |
+| Status check | Whether prior order state is fully resolved before a new order is submitted |
+
+## Order states
+
+Every submitted order passes through a defined set of states. The Execution Layer tracks and records each transition.
+
+| State | Meaning |
+| --- | --- |
+| Submitted | The order has been sent to the platform and is awaiting acknowledgment |
+| Filled | The order has been completely executed at market |
+| Partially filled | A portion of the order has been executed; the remainder may be pending or cancelled |
+| Failed | The order could not be executed — reason is logged |
+| Rejected | The platform rejected the order before processing |
+| Cancelled | The order was cancelled, either by the system or by the platform |
+| Synced | Execution results have been recorded across all downstream systems |
+
+## Where execution results go
+
+A completed execution doesn't stay in the Execution Layer. Its results flow outward to every system that depends on accurate, up-to-date trade data.
+
+<CardGroup cols={2}>
+  <Card title="SUPER AGENT" icon="bot">
+    Receives updated account state, position data, and risk signals so every subsequent decision reflects what actually happened — not what was projected.
+  </Card>
+  <Card title="Yield System" icon="chart-line">
+    Receives trade outcome data to calculate returns, update your yield history, and maintain an accurate picture of your performance over time.
+  </Card>
+  <Card title="Verification System" icon="shield-check">
+    Receives execution details — order direction, entry and exit prices, fill quantities, platform order IDs, timestamps, and query links — to generate a verifiable trade receipt.
+  </Card>
+  <Card title="Your account interface" icon="activity">
+    Displays updated positions, balance changes, open P&L, execution status, and trade history so you can see what happened and when.
+  </Card>
+</CardGroup>
+
+## Exception handling
+
+Real market execution involves failures. The Execution Layer handles them rather than passing undefined outcomes upstream.
+
+<CardGroup cols={2}>
+  <Card title="Insufficient balance or margin" icon="wallet">
+    When your available funds or margin are below what the trade requires, the Execution Layer blocks submission and logs the reason. No partial or invalid order is sent.
+  </Card>
+  <Card title="Order size below minimum" icon="ruler">
+    When the trade quantity falls below a platform's minimum threshold, the Execution Layer prevents submission to avoid a predictable rejection.
+  </Card>
+  <Card title="Platform or API anomaly" icon="zap">
+    When connectivity is degraded, API responses are malformed, or order confirmations don't arrive within expected timeframes, the Execution Layer applies protection logic and logs the event for system review.
+  </Card>
+  <Card title="Risk trigger during execution" icon="shield">
+    When risk conditions change while an order is in flight — sudden volatility, account threshold breach, or system-level risk signal — the Execution Layer can halt further order submission and escalate the state to SUPER AGENT.
+  </Card>
+</CardGroup>
+
+## What the Execution Layer passes to verification
+
+Every completed execution produces a structured data record that flows into the Verification System. This record includes:
+
+- Trade direction (long or short)
+- Entry price and exit price
+- Filled quantity
+- Realized profit or loss
+- Platform order ID and fill ID
+- Execution timestamp
+- Query link to the platform record
+- Verification notes
+
+These data points become the foundation for your verifiable trade receipts — permanent records that let you confirm that a trade happened, what it looked like, and what it produced.
+
+<Info>
+  The Verification System uses Execution Layer data to generate receipts you can independently audit. SuperFlow's commitment to verifiability depends entirely on the accuracy and completeness of what the Execution Layer captures and reports.
+</Info>
+
+<Warning>
+  Real market execution is subject to conditions outside SuperFlow's control — including platform outages, API failures, sudden liquidity changes, and market volatility. The Execution Layer handles exceptions systematically, but it cannot guarantee fills, eliminate slippage, or prevent all execution failures.
+</Warning>

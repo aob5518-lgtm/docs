@@ -1,0 +1,139 @@
+---
+title: "How to track yield and view returns in SuperFlow Protocol"
+description: "Learn how to read the SuperFlow yield dashboard, understand how your returns are calculated, and access trade receipts from your yield history."
+---
+
+The SuperFlow yield dashboard shows you more than a running balance. It gives you a structured view of your current returns, historical cycle performance, active capital, and links to the trade receipts behind every result. Yield in SuperFlow comes from real market trading executed by SUPER AGENT — not from internal allocations or guaranteed rates. Understanding what you're seeing, and where those numbers come from, is what this guide covers.
+
+<Steps>
+  <Step title="Log in and open the yield page">
+    After logging in, navigate to your **Dashboard** or select the **Yield** section from the main navigation. This is where your return data is displayed.
+  </Step>
+
+  <Step title="Review your current yield">
+    The top of the yield page shows your current cycle's returns: the yield amount, yield rate, participating capital, and the current status of your active cycle.
+  </Step>
+
+  <Step title="Browse your yield history">
+    Scroll to the historical records section to see past cycles and completed trades. Each entry shows the asset traded, direction, entry and exit prices, result, and yield rate for that position.
+  </Step>
+
+  <Step title="Open a trade receipt">
+    Select any historical record and click the **Voucher** or **Verify** link associated with it. This opens the Verification System entry for that trade, where you can inspect the full trade details and any available external verification links.
+  </Step>
+
+  <Step title="Understand where the yield came from">
+    Use the trade details — asset, direction, prices, platform, and close reason — to understand the source of each return. SuperFlow's goal is to make every yield figure traceable to a specific trade event.
+  </Step>
+</Steps>
+
+## What the yield dashboard shows
+
+<CardGroup cols={2}>
+  <Card title="Current yield" icon="chart-line">
+    The yield amount and rate for your active cycle, updated as trades complete and results are recorded.
+  </Card>
+
+  <Card title="Historical yield" icon="activity">
+    A log of past cycles and trades, including how much was made or lost, yield rates, and settlement status for each period.
+  </Card>
+
+  <Card title="Capital status" icon="wallet">
+    Your total participating capital, available balance, active capital in the current cycle, and any frozen amounts.
+  </Card>
+
+  <Card title="Trade receipts" icon="shield-check">
+    Links to vouchers for each recorded trade, connecting your yield figures to specific order and execution data.
+  </Card>
+</CardGroup>
+
+## Key fields on the yield page
+
+| Field | Description |
+| --- | --- |
+| Total Capital | The total amount you have participating in the system |
+| Available Capital | Funds not currently locked in an active position or cycle |
+| Active Capital | Funds currently being used within an active trade cycle |
+| Current Yield | Your return for the current participation cycle |
+| Historical Yield | Your cumulative returns across all completed cycles |
+| Yield Rate | The percentage return for a given cycle or trade |
+| Cycle | The current participation period your account is enrolled in |
+| AGENT Status | Whether SUPER AGENT is active, paused, monitoring, or executing |
+| Risk Status | Any active risk flags or protective states on your account |
+| Voucher Status | Whether trade receipts have been generated for each recorded result |
+
+## How yield is calculated
+
+Yield in SuperFlow is the outcome of real trades — not a fixed rate applied to your balance. Several factors influence how much yield your account records in any given cycle:
+
+| Factor | How it affects yield |
+| --- | --- |
+| Capital | The size of your participating balance is the foundation of any return |
+| Time | How long your capital remains active in a cycle affects how many trade opportunities are available |
+| Permission | Your account tier and SUPER Token status can affect participation depth and yield weighting |
+| Market capability | SUPER AGENT's ability to identify and act on market opportunities determines how frequently trades occur |
+| Execution quality | Smart Routing optimizes trade paths to reduce cost and slippage, which affects net returns |
+| Risk control | The risk layer limits drawdowns and pauses activity during adverse conditions, which bounds both losses and potential gains |
+
+Put simply: yield is a function of capital × time × permission × market opportunity × execution quality × risk control. It is not a fixed or guaranteed figure.
+
+<Note>
+  The yield formula above describes how returns are formed — it is not a promise of a specific return. Actual results depend on live market conditions and may be negative.
+</Note>
+
+## Yield status reference
+
+Your yield page may show one of the following statuses for any given cycle or trade:
+
+| Status | Meaning |
+| --- | --- |
+| Pending | Yield is being calculated or waiting on trade confirmation |
+| Active | The current cycle is running and yield is accumulating |
+| Settled | Yield for this cycle has been finalized |
+| Verifying | A trade receipt is being generated or synced |
+| Completed | Yield and receipt data for this entry are finalized |
+| Protected | Yield updates are paused due to a risk control or system protection event |
+| Failed | A trade failed or yield data could not be recorded |
+
+## Historical trade record fields
+
+Each entry in your yield history represents a completed trade. A full record includes:
+
+| Field | Description |
+| --- | --- |
+| Asset | The instrument traded (e.g., BTC, ETH) |
+| Direction | Long or short |
+| Entry Price | The price at which the position was opened |
+| Exit Price | The price at which the position was closed |
+| Size | The quantity traded |
+| PnL | The profit or loss on this position |
+| Yield Rate | The return percentage for this trade |
+| Close Reason | Why the position was closed (e.g., take profit, stop loss, risk control) |
+| Platform | The exchange or execution venue where the trade ran |
+| Created At | The timestamp of the trade |
+| Voucher Link | A link to the full trade receipt in the Verification System |
+
+## Yield and risk go together
+
+The yield dashboard also surfaces risk-related information. Reviewing this data is just as important as reading your returns:
+
+- **Risk status** — whether your account has any active risk flags
+- **Close reason** — why each position was exited, including whether risk controls triggered the close
+- **Execution notes** — any anomalies in order execution, partial fills, or platform events
+- **Voucher status** — whether a verifiable receipt exists for the trade
+
+<Warning>
+  The yield figures shown on this page reflect completed trade results, not guarantees of future performance. Historical returns do not predict what future cycles will produce. Real market trading involves volatility, slippage, execution failure, and the potential loss of principal.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Verify trade records" icon="shield-check" href="/guide/verify-records">
+    Open trade receipts and verify the execution details behind your yield figures.
+  </Card>
+
+  <Card title="Activate SUPER AGENT" icon="bolt" href="/guide/activate-agent">
+    Not yet running SUPER AGENT? Start here to begin participating in trade cycles.
+  </Card>
+</CardGroup>

@@ -1,0 +1,83 @@
+---
+title: "SuperFlow Protocol: system architecture and module guide"
+description: "See how SuperFlow's seven modules — from account management to trade verification — form a unified trading operating system with no manual gaps."
+---
+
+SuperFlow Protocol is not a single trading tool — it's a complete trading operating system. Every time you deposit capital, activate SUPER AGENT, or view a trade receipt, your action moves through a layered system of seven interconnected modules working in sequence. Understanding this architecture helps you see why SuperFlow behaves the way it does, and what's actually happening behind each trade.
+
+<CardGroup cols={2}>
+  <Card title="Account System" icon="user-cog">
+    Manages your account identity, asset balances, permission level, and system access. This is your entry point into every SuperFlow capability.
+  </Card>
+  <Card title="Capital System" icon="wallet">
+    Transforms your deposited funds into a schedulable trading resource. Your capital isn't a static balance — it becomes an active input the system can allocate and manage.
+  </Card>
+  <Card title="SUPER AGENT" icon="bot">
+    The AI decision engine at the center of the system. SUPER AGENT reads market conditions, account state, capital availability, and risk signals to generate and schedule trading decisions.
+  </Card>
+  <Card title="Smart Routing" icon="route">
+    Selects the best execution path for each trade intent across multiple platforms, comparing cost, market depth, speed, and risk before passing the task to the Execution Layer.
+  </Card>
+  <Card title="Execution Layer" icon="zap">
+    Converts SUPER AGENT's trade intentions into real market orders. Syncs order status, updates your account state, and reports results back into the system.
+  </Card>
+  <Card title="Yield System" icon="chart-line">
+    Records and calculates trading results over time. Your yield is derived from real market activity, not from a fixed distribution model.
+  </Card>
+  <Card title="Verification System" icon="shield-check">
+    Generates verifiable trade receipts from execution data. Every trade produces a traceable record you can audit — including order IDs, prices, fill quantities, and timestamps.
+  </Card>
+</CardGroup>
+
+## How the system flows
+
+Every trade you make follows the same end-to-end path through the system. Nothing skips a step.
+
+<Steps>
+  <Step title="You enter the system">
+    You create an account and deposit assets. The Account System registers your identity, permissions, and balance. From this point, SuperFlow manages the rest.
+  </Step>
+  <Step title="Your capital becomes a schedulable resource">
+    The Capital System identifies your available funds, asset types, permission tier, and risk profile. Your balance is no longer just a number — it becomes something the system can actively allocate.
+  </Step>
+  <Step title="SUPER AGENT makes a decision">
+    SUPER AGENT reads six streams of live data: market conditions, your account state, capital availability, route quality, risk signals, and system health. It uses all six to generate a trade intention.
+  </Step>
+  <Step title="Smart Routing selects the execution path">
+    The trade intention doesn't go straight to market. Smart Routing evaluates every available execution path — comparing fees, slippage, market depth, platform availability, and fill speed — then selects the most favorable option.
+  </Step>
+  <Step title="The Execution Layer submits the order">
+    The Execution Layer converts the selected path into a real market order. It monitors the order in real time, syncs fill status, and updates your account positions and balance.
+  </Step>
+  <Step title="The Verification System records the result">
+    Execution results flow into the Yield System for return calculation and into the Verification System for receipt generation. Every trade becomes a traceable, verifiable record.
+  </Step>
+</Steps>
+
+## Module reference
+
+| Module | Core function | What it means for you |
+| --- | --- | --- |
+| Account System | Manages account identity, balances, and permissions | Your entry point — controls what you can access and at what level |
+| Capital System | Tracks and schedules your funds as a trading resource | Your capital becomes active, not idle |
+| SUPER AGENT | AI decision-making, scheduling, and risk control | Automated trade decisions based on live, multi-dimensional analysis |
+| Smart Routing | Optimizes trade path across platforms and cost structures | Lower slippage, better fills, and reduced execution risk |
+| Execution Layer | Submits and monitors real market orders | Your trade intentions become real orders with full status tracking |
+| Yield System | Records and calculates trading returns | Your yield reflects actual market outcomes, not a fixed rate |
+| Verification System | Generates auditable trade receipts | Every result is traceable and independently verifiable |
+
+## Why SuperFlow is a system, not a tool
+
+Most trading products solve one part of the problem. A charting app shows you market data. An order interface lets you place trades. A portfolio tracker logs your results. Each one is a tool that handles a single step.
+
+SuperFlow integrates every step into a single system. The Account System feeds into the Capital System. The Capital System feeds SUPER AGENT. SUPER AGENT feeds Smart Routing. Smart Routing feeds the Execution Layer. The Execution Layer feeds the Yield System and the Verification System. Each module depends on the others — and each one makes the next one more effective.
+
+The result is that you don't have to manage the gaps between tools. You don't have to manually read market data, route your orders, track your fills, or generate your own receipts. The system handles the entire chain from deposit to verifiable outcome.
+
+<Note>
+  SuperFlow abstracts the complexity of active trading into a system you can participate in — without requiring you to operate every component yourself. What you're trusting is the system, not a single strategy or interface.
+</Note>
+
+<Warning>
+  SuperFlow Protocol does not guarantee fixed returns or protect principal. Real market trading involves volatility, slippage, execution failures, and the possibility of loss. SUPER AGENT is an AI execution system operating in live markets — not a risk-free yield product.
+</Warning>

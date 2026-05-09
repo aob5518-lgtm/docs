@@ -1,0 +1,123 @@
+---
+title: "How to deposit assets and fund your SuperFlow account"
+description: "Step-by-step guide to depositing BTC, ETH, USDT, USDC, or SUPER tokens into SuperFlow so your funds enter the Capital System and become tradeable."
+---
+
+Depositing assets into SuperFlow isn't the same as moving money into a static balance. When you deposit, your funds enter the Capital System — SuperFlow's resource management layer — where they are recognized, tracked, and made available for SUPER AGENT to schedule. Until you deposit, your account has no capital state for the system to work with.
+
+## Supported assets
+
+SuperFlow supports the following asset types for deposits:
+
+| Asset | Description |
+| --- | --- |
+| BTC | Bitcoin — a primary crypto asset supported for system participation |
+| ETH | Ethereum — a leading on-chain asset supported for system participation and ecosystem use |
+| USDT | Tether — a stablecoin commonly used for trading funds and settlement |
+| USDC | USD Coin — a stablecoin commonly used for trading funds and settlement |
+| SUPER | The SuperFlow Protocol native token, used for permissions, system participation, and capability unlocks |
+
+<Steps>
+  <Step title="Log in and go to your assets page">
+    After logging in, navigate to your **Dashboard** or **Assets** section. This is where you initiate deposits.
+  </Step>
+
+  <Step title="Select the asset you want to deposit">
+    Choose the asset type you're depositing — for example, USDT, ETH, or BTC. Make sure you select the correct asset before proceeding.
+  </Step>
+
+  <Step title="Copy your deposit address">
+    SuperFlow will generate a deposit address specific to your account and the selected asset. Copy this address carefully. Also confirm the correct network (for example, ERC-20 for USDT on Ethereum, or TRC-20 for USDT on Tron).
+
+    <Warning>
+      Sending funds to the wrong network or address may result in a permanent loss of assets. SuperFlow cannot recover funds sent to an incorrect address or over an unsupported network.
+    </Warning>
+  </Step>
+
+  <Step title="Send from your external wallet or exchange">
+    From your external wallet or exchange account, initiate a transfer to the SuperFlow deposit address. If the asset requires a **Memo** or **Tag** (common for assets like XRP or certain exchange withdrawals), make sure to include it exactly as shown.
+  </Step>
+
+  <Step title="Wait for on-chain confirmation">
+    Confirmation times vary by asset and network. Your deposit will show as **Pending** or **Confirming** until the required number of block confirmations is reached.
+  </Step>
+
+  <Step title="Confirm your funds have arrived">
+    Once confirmed, your assets will appear in your account balance and enter the Capital System. They are now recognized as schedulable capital — available for SUPER AGENT to read and operate against.
+  </Step>
+</Steps>
+
+## What happens to your funds after deposit
+
+Once your deposit is confirmed, the Capital System records your funds in detail. Your balance isn't just a number — it becomes a structured resource the system actively tracks:
+
+<CardGroup cols={2}>
+  <Card title="Asset type" icon="wallet">
+    The system identifies whether you deposited BTC, ETH, USDT, USDC, SUPER, or another supported asset.
+  </Card>
+
+  <Card title="Available balance" icon="circle-check">
+    The system separates your available funds, frozen funds, actively participating funds, and withdrawable balance.
+  </Card>
+
+  <Card title="Participation status" icon="lock">
+    The system tracks whether your funds are enrolled in an active cycle, associated with a specific AGENT configuration, or idle.
+  </Card>
+
+  <Card title="Risk status" icon="shield">
+    The Capital System continuously monitors your fund position as part of the broader risk control layer, which SUPER AGENT reads when evaluating trade conditions.
+  </Card>
+</CardGroup>
+
+## Deposit status reference
+
+After initiating a deposit, you may see one of the following statuses:
+
+| Status | Meaning |
+| --- | --- |
+| Pending | Your deposit has been submitted and is awaiting network confirmation |
+| Confirming | The transaction is being confirmed on-chain or by the system |
+| Completed | Your deposit was successful and funds are available in your account |
+| Failed | The deposit was not recognized or failed to process |
+| Reviewing | The deposit requires additional system or manual review |
+| Frozen | Funds are temporarily held, typically due to a risk control rule |
+
+## Before every deposit: checklist
+
+Confirm each of these before sending funds:
+
+| Check | Why it matters |
+| --- | --- |
+| Asset type | Only supported assets will be credited to your account |
+| Network | The sending network must match the deposit address network |
+| Address | Even a single incorrect character will result in lost funds |
+| Memo / Tag | Required for certain assets — omitting it can cause funds to not arrive |
+| Minimum deposit | Deposits below the minimum may not be processed |
+| Official URL | Always confirm you're on the real SuperFlow site before initiating a transfer |
+
+<Tip>
+  For large deposits, consider sending a small test amount first to confirm everything is configured correctly before transferring the full amount.
+</Tip>
+
+## Security reminders
+
+- Never transfer funds to an address provided through a private message or chat — only use addresses generated in your verified SuperFlow account.
+- Do not share your verification codes, private keys, or seed phrases with anyone.
+- Save the transaction hash from your sending wallet after you submit the transfer. This is useful if you need to follow up on a delayed deposit.
+- If you notice anything unusual, contact official SuperFlow support through verified channels only.
+
+<Warning>
+  Depositing funds does not guarantee returns. SuperFlow operates on real financial markets. Deposits are exposed to market volatility, execution risk, liquidity risk, and the potential loss of principal. Make sure you understand these risks before participating.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Activate SUPER AGENT" icon="bolt" href="/guide/activate-agent">
+    Once your funds are deposited, activate SUPER AGENT to begin AI-driven trade scheduling.
+  </Card>
+
+  <Card title="View your yield" icon="chart-line" href="/guide/view-yield">
+    Track your returns, participation status, and trade history from the yield dashboard.
+  </Card>
+</CardGroup>

@@ -1,0 +1,110 @@
+---
+title: "Smart Routing: how SuperFlow selects trade execution paths"
+description: "See how Smart Routing evaluates cost, depth, speed, and risk across platforms to select the best execution path for every trade SUPER AGENT generates."
+---
+
+When SUPER AGENT decides to make a trade, that decision doesn't go directly to the market. It goes to Smart Routing first. Smart Routing is the system layer responsible for figuring out how to execute the trade — not whether to execute it, but through which path, on which platform, at what cost structure, and under what conditions. Its job is to ensure that a good decision by SUPER AGENT becomes a good execution in the real market.
+
+## What Smart Routing does
+
+Smart Routing = Cost optimization + Path selection + Execution protection + Status feedback
+
+Every real trading environment is dynamic. Different platforms charge different fees. Market depth varies by asset and time. API response speeds fluctuate. Slippage can erode returns even when the underlying trade direction is correct. Smart Routing evaluates all of these variables in real time before any order reaches the market.
+
+## What happens without Smart Routing
+
+Without a routing layer, a system sending orders directly to market would face predictable problems:
+
+<CardGroup cols={2}>
+  <Card title="Excessive slippage" icon="chart-line">
+    When market depth is thin, large orders fill at progressively worse prices. Slippage quietly reduces the value of every trade.
+  </Card>
+  <Card title="Suboptimal fees" icon="receipt">
+    Different platforms and execution paths carry different fee structures. Using the wrong one inflates costs across every trade over time.
+  </Card>
+  <Card title="Order failures" icon="shield">
+    Platform anomalies, insufficient balance, or triggered limits can cause orders to fail entirely — with no fallback in place.
+  </Card>
+  <Card title="Uncontrolled risk" icon="shield-alert">
+    A single execution path with no evaluation step ignores account state, position limits, and market conditions that should factor into how an order is placed.
+  </Card>
+</CardGroup>
+
+## What Smart Routing evaluates
+
+Smart Routing doesn't just pick a platform. It evaluates a full set of execution conditions before selecting a path.
+
+| Evaluation dimension | What it examines |
+| --- | --- |
+| Cost | Trading fees, estimated slippage, capital tied up during execution, and total execution cost across path options |
+| Depth | Order book thickness, available liquidity at the target price, and how much of the order can be filled without moving the market |
+| Speed | API response time, order confirmation latency, and fill speed across available platforms |
+| Risk | Account risk exposure, position limits, current market volatility, and platform-level risk signals |
+| Availability | Whether each platform is online, whether sufficient balance and margin are available, and whether any trading restrictions are active |
+| Feedback | Order submission confirmation, fill status, partial fill handling, failure reasons, and state synchronization back to the system |
+
+## How routing works
+
+<Steps>
+  <Step title="Receive the trade intention">
+    SUPER AGENT generates a trade intention and passes it to Smart Routing. At this point, the decision to trade has been made — Smart Routing's job is to determine the best way to carry it out.
+  </Step>
+  <Step title="Check account and capital state">
+    Smart Routing verifies that the account has sufficient balance, adequate margin, no blocking risk flags, and the appropriate permissions to proceed with the intended trade size.
+  </Step>
+  <Step title="Compare execution paths">
+    The system evaluates all available platforms and paths simultaneously, comparing their cost structures, current market depth, API health, and fill speed. This comparison happens before any order is submitted.
+  </Step>
+  <Step title="Select the execution plan">
+    Smart Routing selects the path that best balances cost, depth, speed, and risk given the current conditions. It passes the execution task to the Execution Layer with the selected parameters.
+  </Step>
+  <Step title="Handle execution feedback">
+    After the Execution Layer submits the order, Smart Routing receives the result. If the order fills successfully, the result is synced back through the system. If it fails, Smart Routing records the failure reason and, depending on the failure type, initiates protection logic or retry behavior.
+  </Step>
+</Steps>
+
+## The relationship between SUPER AGENT and Smart Routing
+
+These two components are upstream and downstream of each other — not interchangeable.
+
+| Component | Answers this question |
+| --- | --- |
+| SUPER AGENT | Should we trade? What are we trading? In which direction? |
+| Smart Routing | Where do we execute? Through which path? At what cost? |
+| Execution Layer | How do we submit the actual order and track its status? |
+
+SUPER AGENT sets the intent. Smart Routing optimizes the method. The Execution Layer carries it out.
+
+## How Smart Routing benefits you
+
+The value of Smart Routing isn't visible as a single number — it shows up in execution quality across many trades over time.
+
+- **Lower slippage**: Orders route to the path with sufficient depth, reducing the price impact of each fill.
+- **Better fills**: Comparing platforms before executing increases the likelihood of filling at or near the intended price.
+- **Reduced fees**: Routing through the most cost-efficient path compounds into meaningful savings over time.
+- **Platform redundancy**: If one platform is degraded, Smart Routing routes around it rather than failing.
+- **Risk-aware execution**: Every routing decision incorporates your current account and risk state — not just market price.
+- **Transparent feedback**: Every execution path generates state feedback, so the system always knows what happened and why.
+
+## Failure handling
+
+Smart Routing identifies and handles common execution failures before they become unresolved errors.
+
+<CardGroup cols={2}>
+  <Card title="Insufficient balance or margin" icon="wallet">
+    When available funds or margin don't meet the requirements for the intended trade, Smart Routing blocks the execution rather than submitting an order that will be rejected.
+  </Card>
+  <Card title="Order size below minimum" icon="ruler">
+    When the trade size falls below a platform's minimum order requirement, Smart Routing prevents submission to avoid a predictable failure.
+  </Card>
+  <Card title="Platform anomaly" icon="zap">
+    When API connectivity, order confirmation, or platform state is degraded, Smart Routing logs the issue and applies protection logic rather than sending orders into an unreliable environment.
+  </Card>
+  <Card title="Risk trigger activated" icon="shield">
+    When account-level risk signals, consecutive losses, or extreme market conditions are detected, Smart Routing can pause execution — acting as a downstream enforcement point for SUPER AGENT's risk control decisions.
+  </Card>
+</CardGroup>
+
+<Note>
+  Smart Routing improves execution quality systematically — but it operates in real markets where no routing layer can eliminate slippage, guarantee fills, or prevent all failures. Its purpose is to minimize avoidable execution costs and risks, not to make execution risk-free.
+</Note>

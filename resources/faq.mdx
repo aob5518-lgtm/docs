@@ -1,0 +1,158 @@
+---
+title: "SuperFlow Protocol FAQ: your most common questions answered"
+description: "Common questions about SuperFlow: how SUPER AGENT works, how yield is calculated, what assets you can deposit, fees, and trade verification."
+---
+
+SuperFlow Protocol is not a typical trading platform, and that means many of the questions users ask go beyond "how do I place a trade?" This page answers the most common questions about how the system works, what SUPER AGENT does, how yield is calculated, what risks are involved, and more. Read through before you get started — understanding the system fully leads to better outcomes.
+
+<AccordionGroup>
+  <Accordion title="What is SuperFlow Protocol?">
+    SuperFlow Protocol is an AI-Driven Trading Operating System built on high-performance execution infrastructure. It integrates an account system, capital management, SUPER AGENT (the core AI trading execution engine), Smart Routing, an Execution Layer, a Yield System, a Verification System, and SUPER Token into a unified trading capability infrastructure.
+
+    The key distinction: SuperFlow does not simply give you a trading interface and leave the rest to you. Instead, it abstracts the complexity of trading into a system that handles decision-making, routing, execution, and verification on your behalf.
+
+    > We do not provide trading tools. We provide trading capability.
+  </Accordion>
+
+  <Accordion title="How is SuperFlow different from a regular trading platform?">
+    Most trading platforms provide an entry point — a chart, an order form, and a balance. You still have to judge the market, decide when to trade, and manage your own risk.
+
+    SuperFlow takes a different approach. It is a system-level infrastructure, not just a trading interface.
+
+    | Feature | Standard Trading Platform | SuperFlow Protocol |
+    | --- | --- | --- |
+    | Core purpose | Trading entry point | AI trading capability system |
+    | User role | Manual judgment and execution | System-assisted decision and dispatch |
+    | Execution | User places orders manually | SUPER AGENT + Smart Routing + Execution Layer |
+    | Yield visibility | Balance display | Yield records + trade receipts + verification links |
+    | Risk management | User experience-dependent | Systematic risk control mechanisms |
+    | Token role | Payment or points | System access, behavior incentives, and value flywheel |
+
+    If you are looking for a place to click "buy" and "sell", SuperFlow is not the right fit. If you want a system that manages trading capability as infrastructure, SuperFlow is designed for that.
+  </Accordion>
+
+  <Accordion title="How does SUPER AGENT work?">
+    SUPER AGENT is the core AI trading execution entity within SuperFlow Protocol. It is composed of three parts:
+
+    - **Decision Engine** — analyzes market state, account state, capital state, and risk state to generate trading intent
+    - **Execution Dispatcher** — routes that intent through Smart Routing and into the Execution Layer
+    - **Risk Control System** — monitors positions, drawdowns, abnormal conditions, and execution failures
+
+    SUPER AGENT is not a signal bot, not a copy-trading tool, and not a fixed-return machine. It is an AI decision and dispatch system. Its role is to reduce the complexity you face as a user by handling the coordination between intent and execution.
+  </Accordion>
+
+  <Accordion title="How do I activate SUPER AGENT?">
+    After creating your account and depositing funds, you activate SUPER AGENT through your account dashboard. The system will assess your account tier, capital state, and permission level before enabling AI-driven execution.
+
+    Your SUPER Token holdings and account tier influence the depth of SUPER AGENT access available to you. Higher-tier accounts and users with active SUPER Token positions receive expanded execution permissions.
+
+    <Info>
+      Refer to the account and onboarding documentation for step-by-step activation instructions specific to your account tier.
+    </Info>
+  </Accordion>
+
+  <Accordion title="What assets can I deposit?">
+    SuperFlow Protocol supports digital assets compatible with its execution infrastructure. Supported assets include major cryptocurrencies and stablecoins that can be used as trading capital within the system.
+
+    <Note>
+      The specific list of supported deposit assets may vary based on your region, account tier, and the current state of the platform's execution environment. Check your account dashboard or the deposit page for the current asset list.
+    </Note>
+  </Accordion>
+
+  <Accordion title="How is yield calculated?">
+    Yield in SuperFlow is not a fixed percentage applied to your balance. It is the result of real market trading, and it depends on multiple variables:
+
+    ```
+    Yield = Capital × Time × Permissions × Market Opportunity × Execution Quality × Risk Control
+    ```
+
+    | Variable | What it means |
+    | --- | --- |
+    | Capital | The size of your participating funds |
+    | Time | How long your capital remains active in the system |
+    | Permissions | Your account tier, SUPER Token status, and participation depth |
+    | Market opportunity | The system's ability to identify and act on trading opportunities |
+    | Execution quality | Smart Routing efficiency, slippage control, and execution stability |
+    | Risk control | The system's ability to manage drawdowns, anomalies, and execution failures |
+
+    Yield is formed through real trades executed in real markets — it is not distributed by the platform from an internal pool.
+  </Accordion>
+
+  <Accordion title="Is my principal safe?">
+    No, your principal is not guaranteed to be safe. SuperFlow does not offer principal protection.
+
+    Real market trading carries the risk of loss, including partial or total loss of your deposited capital. SUPER AGENT is an AI system that assists with decision-making and execution — it is not a guarantee of profit or a protection against loss.
+
+    <Warning>
+      Only participate with funds you can afford to lose. Do not use essential living expenses or borrowed money to participate in SuperFlow Protocol.
+    </Warning>
+
+    The risk control system is designed to identify, limit, and report risk — but it cannot eliminate it.
+  </Accordion>
+
+  <Accordion title="What is SUPER Token?">
+    SUPER Token is the native system token of SuperFlow Protocol. It is not a payment token or a platform points system. Its role spans three dimensions:
+
+    ```
+    SUPER Token = System Access Rights + Behavior Incentive Tool + System Stabilizer
+    ```
+
+    SUPER Token connects your account tier, SUPER AGENT capability level, yield weighting, long-term incentives, buyback and burn mechanics, and ecosystem expansion (including Supermarket and Super EVM).
+
+    Holding and staking SUPER Token can influence your participation depth and yield weight within the system.
+  </Accordion>
+
+  <Accordion title="What fees does SuperFlow charge?">
+    SuperFlow Protocol charges fees associated with system usage, trading execution, and platform operations. Fee structures may vary based on your account tier, SUPER Token status, and the type of activity.
+
+    <Info>
+      Current fee details are available in your account dashboard. Fee structures may be updated as the system evolves — check the official documentation for the most current information.
+    </Info>
+  </Accordion>
+
+  <Accordion title="What is Smart Routing?">
+    Smart Routing is the routing intelligence layer within SuperFlow that selects the optimal execution path for each trade. When SUPER AGENT generates a trading intent, Smart Routing evaluates:
+
+    - Available platforms and execution environments
+    - Cost (fees, spreads)
+    - Market depth and liquidity
+    - Execution speed
+    - Risk level of each available path
+
+    Smart Routing then selects the path that best balances these factors for your specific trade. It can reduce slippage and improve fill quality compared to routing all orders through a single fixed venue.
+
+    Smart Routing improves execution — but it does not eliminate slippage, liquidity risk, or execution failure.
+  </Accordion>
+
+  <Accordion title="How do I verify my trade records?">
+    SuperFlow includes a Verification System that records the details of every trade executed on your behalf. You can view your trade records in the **Verify Records** page of your account.
+
+    Each trade receipt includes:
+
+    - Asset traded
+    - Trade direction (long/short)
+    - Entry price
+    - Exit price
+    - Quantity filled
+    - Profit/loss result
+    - Yield rate
+    - Platform order ID
+    - Platform fill ID
+    - On-chain transaction hash (where applicable)
+    - Query link
+    - Exit reason
+    - Receipt status
+
+    Where external verification is supported, you can cross-reference these details against the relevant platform's order history or a blockchain explorer using the transaction hash.
+  </Accordion>
+
+  <Accordion title="Is SuperFlow available in my country?">
+    SuperFlow Protocol may not be available in all jurisdictions. Regulatory requirements around digital assets, automated trading systems, and AI-driven financial tools vary significantly by country.
+
+    <Warning>
+      You are responsible for confirming whether accessing or participating in SuperFlow Protocol is permitted under the laws and regulations of your jurisdiction. If your local laws prohibit such activity, you should not access or use the platform.
+    </Warning>
+
+    SuperFlow does not provide legal advice. Consult a qualified professional in your region if you are uncertain about your local requirements.
+  </Accordion>
+</AccordionGroup>

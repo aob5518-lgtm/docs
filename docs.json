@@ -1,0 +1,116 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "luma",
+  "name": "SuperFlow Protocol",
+  "colors": {
+    "primary": "#54545c"
+  },
+  "favicon": "https://icons.duckduckgo.com/ip3/starter.mintlify.com.ico",
+  "logo": {
+    "light": "https://media.brand.dev/99d23bb0-7527-48e5-b2c1-71011df3a4d8.svg",
+    "dark": "https://media.brand.dev/99d23bb0-7527-48e5-b2c1-71011df3a4d8.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Website",
+        "href": "https://superflow.me"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "/overview/introduction"
+    }
+  },
+  "footer": {
+    "socials": {
+      "website": "https://superflow.me",
+      "x": "https://x.com/SUPERFLOWINCINC",
+      "telegram": "https://t.me/superflow003"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "index",
+              "overview/introduction",
+              "overview/why-superflow",
+              "overview/system-philosophy"
+            ]
+          },
+          {
+            "group": "User Guide",
+            "pages": [
+              "guide/create-account",
+              "guide/deposit",
+              "guide/activate-agent",
+              "guide/view-yield",
+              "guide/verify-records"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Protocol",
+        "groups": [
+          {
+            "group": "Architecture",
+            "pages": [
+              "protocol/architecture",
+              "protocol/super-agent",
+              "protocol/smart-routing",
+              "protocol/execution-layer"
+            ]
+          },
+          {
+            "group": "Yield & Security",
+            "pages": [
+              "protocol/yield-system",
+              "protocol/risk-control",
+              "protocol/verification-system"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "SUPER Token",
+        "groups": [
+          {
+            "group": "Token Economics",
+            "pages": [
+              "token/super-token",
+              "token/utility",
+              "token/buyback-burn",
+              "token/flywheel"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "groups": [
+          {
+            "group": "Support",
+            "pages": [
+              "resources/faq",
+              "resources/brand-assets"
+            ]
+          },
+          {
+            "group": "Legal",
+            "pages": [
+              "legal/disclaimer",
+              "legal/risk-disclosure"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

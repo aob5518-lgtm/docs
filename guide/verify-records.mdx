@@ -1,0 +1,155 @@
+---
+title: "How to verify your SuperFlow trade records and receipts"
+description: "Learn how to find trade receipts in SuperFlow, what information they contain, and how to use them to verify the trades behind your yield."
+---
+
+SuperFlow's Verification System lets you look beyond the yield number and inspect the trade that produced it. For every completed trade, the system generates a structured receipt — called a voucher — that contains the asset traded, the direction, entry and exit prices, the result, and, where available, order IDs and external verification links. This guide walks you through finding those records, reading what they contain, and using them to confirm that trades actually happened.
+
+## Why trade receipts matter
+
+In many trading platforms, users see a return figure with no way to verify where it came from. SuperFlow's voucher system is designed to address that gap:
+
+<CardGroup cols={2}>
+  <Card title="Confirm trades are real" icon="shield-check">
+    Each voucher contains order IDs, trade IDs, execution timestamps, and — where supported — external query links that let you cross-reference the record against the platform where the trade ran.
+  </Card>
+
+  <Card title="Trace where yield came from" icon="chart-line">
+    Every yield figure links back to a specific trade: which asset, which direction, at what prices, and what the net result was. You can follow that chain from your yield dashboard directly into the receipt.
+  </Card>
+
+  <Card title="Understand the full execution" icon="activity">
+    Receipts include the close reason — whether the position hit a take-profit target, was stopped out, or was closed by a risk control rule — giving you a complete picture of how each trade ended.
+  </Card>
+
+  <Card title="Reduce reliance on trust alone" icon="workflow">
+    Structured, verifiable records reduce the need to take platform-displayed numbers at face value. Where external verification is available, you can check the data yourself.
+  </Card>
+</CardGroup>
+
+<Steps>
+  <Step title="Open your yield or history page">
+    Log in to SuperFlow and navigate to the **Yield**, **History**, or **Records** section of the platform. This is where your completed trade records are listed.
+  </Step>
+
+  <Step title="Select a record to inspect">
+    Find the trade or yield entry you want to verify. Each entry corresponds to a single completed position or settlement event.
+  </Step>
+
+  <Step title="Open the trade receipt">
+    Click the **Voucher**, **Verify**, or equivalent link on the record. This opens the voucher detail page for that trade.
+  </Step>
+
+  <Step title="Review the trade information">
+    Check the asset, direction, entry price, exit price, size, profit/loss, and yield rate. These are the core facts of the trade.
+  </Step>
+
+  <Step title="Review the verification information">
+    Look at the order ID, trade ID, on-chain transaction hash (if applicable), and any external query links. These are the data points you can use to verify the trade against an external source.
+  </Step>
+
+  <Step title="Follow the external verification link">
+    If the voucher includes a **Verify Link**, open it. Depending on the platform where the trade ran, this may take you to a public blockchain explorer, a platform's public trade history, or another queryable source where you can confirm the order exists.
+  </Step>
+</Steps>
+
+## What a trade receipt contains
+
+A complete voucher includes the following information:
+
+| Field | Description |
+| --- | --- |
+| Voucher ID | The unique system identifier for this receipt (e.g., SFV-2026-000001) |
+| Asset | The instrument traded — BTC, ETH, USDT, USDC, SUPER, or others |
+| Side | Trade direction: Long, Short, Buy, or Sell |
+| Entry Price | The price at which the position was opened |
+| Exit Price | The price at which the position was closed |
+| Size | The quantity traded |
+| PnL | The profit or loss result for this position |
+| Yield Rate | The return percentage for this trade |
+| Platform | The exchange or execution venue (e.g., Hyperliquid, a CEX, or on-chain) |
+| Order ID | The order identifier on the execution platform |
+| Trade ID | The fill or trade identifier on the execution platform |
+| Tx Hash | The on-chain transaction hash, if the trade settled on-chain |
+| Verify Link | An external link you can use to look up the record independently |
+| Close Reason | Why the position closed — take profit, stop loss, risk control, etc. |
+| Created At | The timestamp of the trade |
+| Status | Current state of the voucher |
+
+## How verification works by platform type
+
+The way you verify a record depends on where the trade was executed:
+
+| Platform type | How to verify |
+| --- | --- |
+| On-chain trades | Use the Tx Hash with a public blockchain explorer to look up the transaction |
+| Hyperliquid and similar | Use the public order browser, wallet address history, or the order/trade ID to locate the record |
+| Centralized exchanges (CEX) | Use the order ID or trade ID in the platform's order history, or via any authorized account access |
+| SuperFlow internal records | Use the voucher page, public API, or partner-facing interface |
+
+<Info>
+  Not all platforms support fully public order lookups. For some execution venues, verification requires access to the account that placed the order or relies on SuperFlow's internal record as the primary source.
+</Info>
+
+## Voucher status reference
+
+| Status | Meaning |
+| --- | --- |
+| Pending | The receipt is being generated; the trade may still be processing |
+| Generated | The receipt has been created |
+| Synced | Order and trade data from the execution platform has been pulled into the voucher |
+| Verifiable | An external query link or public verification path is available |
+| Internal Only | The trade can only be verified through SuperFlow's internal records |
+| Failed | Receipt generation encountered an error or data is unavailable |
+| Reviewing | The record is under system or manual review |
+
+## Risk information in receipts
+
+Receipts don't only show profit. They also surface risk-related context:
+
+| Field | What it tells you |
+| --- | --- |
+| Close Reason | Whether the trade closed at a profit target, a stop-loss, or because a risk control rule fired |
+| Risk Trigger | Whether any automated risk rule was activated during the trade |
+| Execution Error | Whether the order experienced partial fills, platform errors, or submission failures |
+| Slippage | Whether the executed price differed significantly from the intended price |
+| System Protection | Whether the account entered a protected state during this trade |
+
+## Example voucher
+
+Here is what a structured voucher record looks like:
+
+```json
+{
+  "voucherId": "SFV-2026-000001",
+  "asset": "BTC",
+  "side": "Long",
+  "entryPrice": 65000,
+  "exitPrice": 65800,
+  "size": 0.1,
+  "pnl": 120.5,
+  "yieldRate": "1.84%",
+  "platform": "Hyperliquid",
+  "orderId": "398612432488",
+  "tradeId": "HL-TRADE-001",
+  "verifyLink": "https://superflow.me/verify/SFV-2026-000001",
+  "closeReason": "Take Profit",
+  "createdAt": "2026-05-06T00:00:00Z"
+}
+```
+
+<Warning>
+  Trade receipts confirm historical trade results. They are not a promise of future returns or principal protection. Real market trading always carries the risk of loss — including slippage, execution failure, platform events, and adverse price movement.
+</Warning>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="View your yield" icon="chart-line" href="/guide/view-yield">
+    Return to the yield dashboard to see your full return history and cycle status.
+  </Card>
+
+  <Card title="Deposit more assets" icon="arrow-down-to-line" href="/guide/deposit">
+    Add funds to your account to increase your participation in future cycles.
+  </Card>
+</CardGroup>

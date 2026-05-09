@@ -1,0 +1,124 @@
+---
+title: "How risk control works across SuperFlow Protocol layers"
+description: "Learn how SuperFlow's multi-layer risk control system monitors positions, limits losses, and protects execution — and what it cannot prevent."
+---
+
+Risk control in SuperFlow is not a single feature you toggle on or a stop-loss you set manually. It is a continuous system that runs before, during, and after every trade. It spans your account, your capital state, the decisions SUPER AGENT makes, the routes Smart Routing selects, and the orders the Execution Layer submits. The goal is to identify conditions where trading should be limited or stopped — and to act on that before damage compounds.
+
+<Warning>
+Risk control reduces exposure to certain types of loss but does not eliminate trading risk. Real market conditions — including extreme volatility, sudden liquidity loss, and platform failures — can produce losses that exceed what any automated system can prevent. You can lose some or all of your capital.
+</Warning>
+
+## What risk control covers
+
+Risk control is defined as four coordinated capabilities working together:
+
+**Risk identification + Risk limitation + Execution protection + State monitoring**
+
+Without these, a trading system can expose you to compounding problems: positions that grow beyond your account's capacity, losses that accelerate unchecked, orders that execute in broken market conditions, or failures that go undetected until the damage is done.
+
+<CardGroup cols={2}>
+  <Card title="Position sizing" icon="wallet">
+    The system limits how large any position can grow relative to your account balance, margin, and current risk exposure.
+  </Card>
+  <Card title="Loss limits" icon="shield">
+    Consecutive losses, period drawdowns, and abnormal loss patterns trigger automatic review and can pause or reduce further execution.
+  </Card>
+  <Card title="Execution protection" icon="lock">
+    When order status is unclear, API responses are abnormal, or platform connectivity is degraded, the system blocks further execution rather than proceeding with bad data.
+  </Card>
+  <Card title="State monitoring" icon="activity">
+    Account state, capital levels, order status, market conditions, and system health are continuously monitored so the system can respond before problems escalate.
+  </Card>
+</CardGroup>
+
+## Where risk control operates
+
+Risk control is embedded across every layer of the SuperFlow stack, not isolated to a single component.
+
+| Layer | What risk control monitors |
+| --- | --- |
+| Account System | Account status, permission level, login security, and anomalies |
+| Capital System | Available funds, margin levels, capital utilization, and efficiency |
+| SUPER AGENT | Decision quality, strategy state, market judgment, and trading intent |
+| Smart Routing | Route availability, slippage, market depth, cost, and path health |
+| Execution Layer | Order failures, partial fills, platform anomalies, and state sync |
+| Yield System | Drawdown levels, loss streaks, PnL records, and period risk |
+| Verification System | Record integrity, trade data consistency, and traceability |
+
+## How risk control works during a trade
+
+<Steps>
+  <Step title="System reads current state">
+    Before and throughout execution, the system continuously reads your account, capital, market conditions, routing options, order status, and execution environment.
+  </Step>
+  <Step title="SUPER AGENT evaluates whether to proceed">
+    SUPER AGENT and Risk Control jointly assess whether the current state is suitable for generating or executing a trade intent. Unfavorable conditions can delay or cancel that decision.
+  </Step>
+  <Step title="High-risk behaviors are blocked or reduced">
+    When position size, loss exposure, market volatility, platform stability, or execution conditions cross defined thresholds, the system can scale down, pause, or reject execution.
+  </Step>
+  <Step title="Execution protection activates if needed">
+    If an order encounters problems mid-execution — connectivity loss, abnormal fills, or status ambiguity — the Execution Layer records the issue and enters a protection mode rather than continuing blindly.
+  </Step>
+  <Step title="Risk results are fed back to the system">
+    The outcome of any risk control action flows back to SUPER AGENT, the Yield System, the Verification System, and your account interface so the full picture is recorded.
+  </Step>
+</Steps>
+
+## How SUPER AGENT and risk control interact
+
+SUPER AGENT generates trading intent. Risk control determines whether that intent should be acted on. A trade decision from SUPER AGENT is not automatically executed — it goes through a risk check first.
+
+```text
+SUPER AGENT generates trade intent
+  ↓
+Risk Control checks current risk state
+  ↓
+Smart Routing checks execution path availability
+  ↓
+Execution Layer executes or rejects
+```
+
+When risk thresholds are exceeded, the system has four responses available:
+
+| Response | When it applies |
+| --- | --- |
+| Reduce scale | Risk is elevated but the trade intent has partial merit |
+| Pause execution | Conditions are temporarily unfavorable; the system waits |
+| Reject execution | Risk state makes execution inappropriate |
+| Log the reason | All decisions — including rejections — are recorded for transparency |
+
+## Types of risk the system monitors
+
+| Risk type | What it covers |
+| --- | --- |
+| Market risk | Price volatility, directional errors, low liquidity, and extreme conditions |
+| Execution risk | Order failures, partial fills, high slippage, and platform anomalies |
+| Capital risk | Insufficient margin, low available funds, and over-utilization |
+| Account risk | Account anomalies, insufficient permissions, and configuration errors |
+| Strategy risk | Strategy underperformance, consecutive losses, and poor market fit |
+| System risk | API failures, network issues, state sync failures, and data delays |
+
+## What risk control does not prevent
+
+Risk control is designed to identify patterns and limit exposure — it is not a guarantee against loss. There are conditions it cannot address:
+
+- **Extreme market events**: Flash crashes, sudden halts, or price gaps can move faster than any automated system can respond.
+- **Total loss scenarios**: In highly leveraged or volatile conditions, the value of a position can drop to zero before risk limits can take effect.
+- **Platform or infrastructure failures**: If an exchange, API, or network layer fails entirely, execution and protection mechanisms that depend on that infrastructure may be unavailable.
+- **Novel or unprecedented conditions**: Risk control is built on known patterns. Market behavior that falls entirely outside historical parameters may not be handled correctly.
+
+<Note>
+Risk control and yield are recorded together. A complete picture of your account performance includes not just returns, but drawdown states, consecutive losses, execution failures, and any risk triggers that caused the system to pause or reject trading.
+</Note>
+
+## Risk control is not a zero-risk guarantee
+
+SuperFlow is an AI-driven trading operating system. Trading in real markets always involves risk, including price volatility, liquidity changes, platform anomalies, execution failures, strategy failure, and loss of principal.
+
+Risk control gives the system the ability to identify unfavorable conditions, limit position sizes, protect against execution errors, and record what happened. It does not make trading risk-free.
+
+SuperFlow represents itself as:
+
+> An AI trading operating system with risk identification, risk limitation, execution protection, and result feedback capabilities — not a risk-free or capital-guaranteed investment product.
